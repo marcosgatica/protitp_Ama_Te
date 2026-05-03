@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Estética</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Fuentes de Google: Playfair Display para títulos, Montserrat para texto -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Encabezado / Navegación -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="amate." alt="Clínica Estética Áma Te">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio" class="active">Inicio</a></li>
+                <li><a href="#tratamientos">Tratamientos</a></li>
+                <li><a href="#equipo">Nuestro Equipo</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+        <a href="#reserva" class="btn-primary">Reservar Cita</a>
+    </header>
+
+    <!-- Sección Principal (Hero) -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Resalta tu<br><em>belleza natural</em></h1>
+            <p>Tratamientos avanzados para el cuidado de tu piel.</p>
+            <div class="hero-buttons">
+                <a href="#reserva" class="btn-primary">Reservar Cita</a>
+                <a href="#tratamientos" class="btn-secondary">Ver Tratamientos</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="Cuidado_de_la_piel.jpg" alt="Cuidado de la piel">
+        </div>
+    </section>
+
+    <!-- Sección Tratamientos -->
+    <section id="tratamientos" class="section-container">
+        <h2 class="section-title">Nuestros Tratamientos</h2>
+        <div class="grid-3">
+            <div class="card">
+                <img src="Limpieza_facial.jpeg" alt="Limpieza Facial">
+                <h3>Limpieza Facial</h3>
+                <p>Renueva tu piel</p>
+                <a href="#" class="btn-outline">Más Información</a>
+            </div>
+            <div class="card">
+                <img src="relleno_de_labios.jfif" alt="Relleno de Labios">
+                <h3>Relleno de Labios</h3>
+                <p>Labios más voluminosos</p>
+                <a href="#" class="btn-outline">Más Información</a>
+            </div>
+            <div class="card">
+                <img src="depilación_laser.jfif" alt="Depilación Láser">
+                <h3>Depilación Láser</h3>
+                <p>Depilación definitiva</p>
+                <a href="#" class="btn-outline">Más Información</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Equipo -->
+    <section id="equipo" class="section-container">
+        <h2 class="section-title">Conoce a Nuestros Especialistas</h2>
+        <div class="grid-2 team-grid">
+            <div class="card">
+                <img src="dra_andrea_gomez.jfif" alt="Dra. Andrea Gómez">
+                <h3>Dra. Andrea Gómez</h3>
+                <p>Especialista en Medicina Estética<br><span>10 años de experiencia</span></p>
+            </div>
+            <div class="card">
+                <img src="dr_carlos_ruiz.jfif" alt="Dr. Carlos Ruiz">
+                <h3>Dr. Carlos Ruiz</h3>
+                <p>Cirujano Estético Certificado<br><span>15 años de experiencia</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de Reserva -->
+    <section id="reserva" class="reserva-section">
+        <h2 class="section-title">Reserva tu Cita</h2>
+        <p class="text-center">Agenda tu consulta hoy mismo.</p>
+        <form class="reserva-form">
+            <div class="form-group row">
+                <input type="text" placeholder="Nombre" required>
+                <input type="tel" placeholder="Teléfono" required>
+                <input type="email" placeholder="Email" required>
+            </div>
+            <div class="form-group full">
+                <select required>
+                    <option value="" disabled selected>Selecciona Tratamiento</option>
+                    <option value="limpieza">Limpieza Facial</option>
+                    <option value="labios">Relleno de Labios</option>
+                    <option value="laser">Depilación Láser</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-primary center-btn">Reservar Ahora</button>
+        </form>
+    </section>
+
+    <!-- Pie de Página -->
+    <footer>
+        <div id="contacto" class="footer-info">
+            <span>📍 Dirección: Dirección de la clínica</span>
+            <span>📞 123-456-7990</span>
+            <span>📱 WhatsApp: 987-654-2210</span>
+            <span>✉️ Email: info@clinicaestetica.com</span>
+        </div>
+    </footer>
+
+</body>
+</html>
