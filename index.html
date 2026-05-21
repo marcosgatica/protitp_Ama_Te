@@ -13,7 +13,7 @@
     <!-- Encabezado / Navegación -->
     <header class="navbar">
         <div class="logo">
-            <img src="amate." alt="Clínica Estética Áma Te">
+            <img src="amate.png" alt="Clínica Estética Áma Te">
         </div>
         <nav>
             <ul>
@@ -67,6 +67,31 @@
         </div>
     </section>
 
+    <!-- Sección Galería -->
+    <section id="galeria" class="section-container">
+        <h2 class="section-title">Resultados Reales</h2>
+        <p class="text-center">Desliza la barra para ver el antes y el después de nuestros pacientes.</p>
+        
+        <div class="gallery-case">
+            <h3>Primera sesión de depilación láser</h3>
+            <div class="before-after-container">
+                <!-- La imagen del "después" va en el fondo -->
+                <img class="img-after" src="despues_capilar.jpg" alt="Después del tratamiento">
+                <div class="img-before-wrapper">
+                    <!-- La imagen del "antes" va superpuesta -->
+                    <img class="img-before" src="antes_capilar.jpg" alt="Antes del tratamiento">
+                </div>
+                <!-- El input invisible que controla el deslizador -->
+                <input type="range" min="0" max="100" value="50" class="slider-input" aria-label="Deslizar para comparar antes y después">
+                <div class="slider-thumb"></div>
+            </div>
+            <div class="case-description">
+                <p><strong>2 semanas después:</strong> Esto solo con una sesión, los vellos se ven más debilitados, y hay partes en donde ya no salen.</p>
+                <p><em>* Se recomienda realizar cada sesión cada 4 a 5 semanas. Lo ideal es completar de 8 a 10 sesiones para eliminar definitivamente el vello.</em></p>
+            </div>
+        </div>
+    </section>
+
     <!-- Sección Equipo -->
     <section id="equipo" class="section-container">
         <h2 class="section-title">Conoce a Nuestros Especialistas</h2>
@@ -88,20 +113,23 @@
     <section id="reserva" class="reserva-section">
         <h2 class="section-title">Reserva tu Cita</h2>
         <p class="text-center">Agenda tu consulta hoy mismo.</p>
-        <form class="reserva-form">
+        <!-- Se utiliza formsubmit.co para procesar el envío sin necesidad de backend -->
+        <form class="reserva-form" action="https://formsubmit.co/amateclinicaestetica752@gmail.com" method="POST">
             <div class="form-group row">
-                <input type="text" placeholder="Nombre" required>
-                <input type="tel" placeholder="Teléfono" required>
-                <input type="email" placeholder="Email" required>
+                <input type="text" name="Nombre" placeholder="Nombre" aria-label="Nombre" required>
+                <input type="tel" name="Teléfono" placeholder="Teléfono" aria-label="Teléfono" required>
+                <input type="email" name="Email" placeholder="Email" aria-label="Email" required>
             </div>
             <div class="form-group full">
-                <select required>
+                <select name="Tratamiento" required aria-label="Selecciona Tratamiento">
                     <option value="" disabled selected>Selecciona Tratamiento</option>
                     <option value="limpieza">Limpieza Facial</option>
                     <option value="labios">Relleno de Labios</option>
                     <option value="laser">Depilación Láser</option>
                 </select>
             </div>
+            <!-- Campo oculto para darle un asunto predeterminado al correo -->
+            <input type="hidden" name="_subject" value="¡Nueva reserva desde la página web!">
             <button type="submit" class="btn-primary center-btn">Reservar Ahora</button>
         </form>
     </section>
@@ -110,11 +138,24 @@
     <footer>
         <div id="contacto" class="footer-info">
             <span>📍 Dirección: Dirección de la clínica</span>
-            <span>📞 123-456-7990</span>
+            <span>📞 +502 3054 6370</span>
             <span>📱 WhatsApp: 987-654-2210</span>
-            <span>✉️ Email: info@clinicaestetica.com</span>
+            <span>✉️ Email: amateclinicaestetica752@gmail.com</span>
         </div>
     </footer>
 
+    <!-- Lógica de Javascript para el comparador de imágenes -->
+    <script>
+        const slider = document.querySelector('.slider-input');
+        const beforeWrapper = document.querySelector('.img-before-wrapper');
+        const sliderThumb = document.querySelector('.slider-thumb');
+
+        slider.addEventListener('input', (e) => {
+            // Actualizamos el ancho de la imagen revelada y la posición de la barra
+            const sliderValue = e.target.value;
+            beforeWrapper.style.width = `${sliderValue}%`;
+            sliderThumb.style.left = `${sliderValue}%`;
+        });
+    </script>
 </body>
 </html>
