@@ -267,6 +267,111 @@ footer {
     color: var(--text-light);
 }
 
+/* --- Comparador Antes y Después (Galería) --- */
+.gallery-case {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.gallery-case h3 {
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.case-description {
+    margin-top: 20px;
+    background: var(--white);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-align: left;
+}
+
+.case-description p {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.case-description p:last-child {
+    margin-bottom: 0;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.before-after-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    /* La proporción 4/3 suele ir bien, ajústala a 1/1 (cuadrado) si tus fotos son de Instagram */
+    aspect-ratio: 4/3; 
+    background-color: var(--secondary-color);
+}
+
+.before-after-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.img-before-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%; /* Estado inicial al 50% */
+    height: 100%;
+    overflow: hidden; /* Esto es clave para "recortar" la imagen del antes */
+}
+
+/* El input es invisible pero toma los clics del usuario */
+.slider-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize; /* Cursor de flechas hacia los lados */
+    z-index: 10;
+}
+
+/* La barra y botón visual que simulan el deslizador */
+.slider-thumb {
+    position: absolute;
+    top: 0;
+    left: 50%; /* Estado inicial al 50% */
+    width: 4px;
+    height: 100%;
+    background: var(--white);
+    pointer-events: none; /* Ignora clics para que actúe el input invisible */
+    z-index: 5;
+    transform: translateX(-50%);
+}
+
+.slider-thumb::after {
+    content: "↔";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 45px;
+    height: 45px;
+    background: var(--primary-color);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
 /* Responsivo para móviles */
 @media (max-width: 768px) {
     .hero {
